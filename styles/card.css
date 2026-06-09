@@ -1,0 +1,121 @@
+.movie__list {
+    padding-left: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 30px;
+    margin: 0 auto;
+}
+
+.movies__container {
+    padding: 30px;
+    width: 58em;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 65px;
+    border-radius: 35px;
+}
+
+.no-movies__container {
+    padding-left: 30px;
+    width: 45em;
+    height: auto;
+}
+
+.movies__container:hover {
+    background-color: #D9D9D9;
+}
+
+.card__img {
+    width: 100px;
+    height: auto;
+}
+
+.card__header {
+font-weight: 700;
+font-size: 40px;
+margin-bottom: 10px;
+}
+
+.card__year {
+font-size: 25px;
+margin-bottom: 18px;
+color: #0094ff;
+}
+
+.card__type {
+    font-size: 30px;
+}
+
+@media (max-width: 960px) {
+
+    .movies__container {
+        padding: 16px;
+        width: 30em;
+        gap: 35px;
+        border-radius: 18px;
+    }
+
+    .movie__list {
+        padding: 0 90px;
+        gap: 25px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    
+    .card__header {
+        font-size: 27px;
+        
+     
+    }
+
+    .card__year {
+        font-size: 19px;
+        margin-bottom: 11px;
+    }
+
+    .card__type {
+        font-size: 22px;
+    } 
+
+    .card__img {
+        width: 90px;
+    }
+}
+
+@media (max-width: 480px) {
+    .movies__container {
+        padding: 20px;
+        width: 23em;
+        gap: 21px;
+        border-radius: 24px;
+    }
+
+    .movie__list {
+        padding: 0 90px;
+        gap: 18px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    
+    .card__header {
+        font-size: 20px;
+     
+    }
+
+    .card__year {
+        font-size: 15px;
+    }
+
+    .card__type {
+        font-size: 17px;
+    } 
+
+    .card__img {
+        width: 70px;
+    }
+}

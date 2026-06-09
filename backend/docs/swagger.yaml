@@ -1,0 +1,295 @@
+basePath: /
+definitions:
+  models.GalleryItem:
+    properties:
+      id:
+        type: string
+      image:
+        type: string
+      title:
+        type: string
+    type: object
+  models.Movie:
+    properties:
+      Poster:
+        type: string
+      Title:
+        type: string
+      Type:
+        type: string
+      Year:
+        type: string
+      imdbID:
+        type: string
+    type: object
+  models.MovieDetails:
+    properties:
+      Actors:
+        type: string
+      Director:
+        type: string
+      Error:
+        type: string
+      Genre:
+        type: string
+      Plot:
+        type: string
+      Poster:
+        type: string
+      Rated:
+        type: string
+      Released:
+        type: string
+      Response:
+        type: string
+      Runtime:
+        type: string
+      Title:
+        type: string
+      Writer:
+        type: string
+      Year:
+        type: string
+    type: object
+  models.Order:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      service:
+        type: string
+    type: object
+  models.OrderRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      service:
+        type: string
+    type: object
+  models.Project:
+    properties:
+      area:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      title:
+        type: string
+      year:
+        type: integer
+    type: object
+  models.Review:
+    properties:
+      author:
+        type: string
+      id:
+        type: string
+      text:
+        type: string
+    type: object
+  models.Service:
+    properties:
+      description:
+        type: string
+      id:
+        type: string
+      price:
+        type: string
+      title:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Backend for the interior design studio frontend
+  title: Interior Design Studio Backend API
+  version: "1.0"
+paths:
+  /api/gallery:
+    get:
+      description: Return gallery items
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.GalleryItem'
+            type: array
+      summary: Get gallery items
+      tags:
+      - gallery
+  /api/movies:
+    get:
+      description: Search movies by query
+      parameters:
+      - description: Search query
+        in: query
+        name: query
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Movie'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Search movies
+      tags:
+      - movies
+  /api/movies/{id}:
+    get:
+      description: Get movie details by id
+      parameters:
+      - description: Movie ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.MovieDetails'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get movie details
+      tags:
+      - movies
+  /api/order:
+    post:
+      consumes:
+      - application/json
+      description: Create a new order request
+      parameters:
+      - description: Order data
+        in: body
+        name: order
+        required: true
+        schema:
+          $ref: '#/definitions/models.OrderRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Order'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create order
+      tags:
+      - order
+  /api/projects:
+    get:
+      description: Return all projects
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Project'
+            type: array
+      summary: Get all projects
+      tags:
+      - projects
+  /api/projects/{id}:
+    get:
+      description: Return project by id
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Project'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get project by id
+      tags:
+      - projects
+  /api/reviews:
+    get:
+      description: Return customer reviews
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Review'
+            type: array
+      summary: Get all reviews
+      tags:
+      - reviews
+  /api/services:
+    get:
+      description: Return available services
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Service'
+            type: array
+      summary: Get all services
+      tags:
+      - services
+schemes:
+- http
+swagger: "2.0"
